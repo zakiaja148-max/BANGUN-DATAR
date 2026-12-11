@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Arsitek & Detektif Bangun Datar - Kelas 1 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* =========================================================================
+           TEMA ARSITEK & KONSTRUKSI (BIRU NAVY, BAJA, ORANYE PROYEK, KUNING HELM)
+           Gaya Vektor Flat-Design 2D Ala Canva Education
+           ========================================================================= */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #E2E8F0;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: #0F172A;
+            min-height: 100vh;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Tombol Flat Tactile ala Elemen Canva */
+        .btn-canva {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 4px 0 #0F172A;
+        }
+        .btn-canva:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #0F172A;
+        }
+        .btn-canva:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #0F172A;
+        }
+
+        .tab-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #0F172A;
+            outline: 3px solid #FACC15;
+        }
+
+        /* Kartu Flat dengan Border Tegas */
+        .card-blueprint {
+            background-color: #FFFFFF;
+            border: 3px solid #1E293B;
+            box-shadow: 0 6px 0 #1E293B;
+        }
+
+        /* Animasi Berkedip Sudut */
+        @keyframes pulseCorner {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+        }
+        .corner-dot {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: pulseCorner 0.9s infinite ease-in-out;
+        }
+
+        /* Animasi Garis Sisi */
+        @keyframes drawStroke {
+            from { stroke-dashoffset: 900; }
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-stroke {
+            stroke-dasharray: 900;
+            animation: drawStroke 0.8s ease-out forwards;
+        }
+
+        /* Drag & Drop Bengkel */
+        .draggable-card {
+            cursor: grab;
+            transition: transform 0.15s, background-color 0.15s;
+            touch-action: none;
+        }
+        .draggable-card:active {
+            cursor: grabbing;
+        }
+        .draggable-card.selected-item {
+            background-color: #FEF08A !important;
+            border-color: #EA580C !important;
+            transform: scale(1.05);
+            box-shadow: 0 6px 0 #EA580C;
+        }
+
+        .drop-zone {
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .drop-zone.drag-over {
+            transform: scale(1.03);
+            background-color: #DBEAFE !important;
+        }
+
+        /* Animasi Salah */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-7px); }
+            50% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* Blueprint Siluet Slot */
+        .blueprint-slot {
+            transition: all 0.25s ease;
+        }
+        .blueprint-slot.filled {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="pb-14">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER PROYEK ARSITEK (NAVY & ORANYE KONSTRUKSI) -->
+    <!-- ===================================================================== -->
+    <header class="bg-[#0F172A] text-white border-b-4 border-[#F97316] sticky top-0 z-40 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- Logo Vektor Datar Topi Proyek & Penggaris -->
+                <div class="w-12 h-12 rounded-xl bg-[#FACC15] border-2 border-white flex items-center justify-center shrink-0">
+                    <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                        <polygon points="6,32 34,32 6,8" fill="#F97316" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polygon points="11,27 22,27 11,17" fill="#FEF08A" stroke="#0F172A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-2xl font-bold tracking-wide text-[#FACC15] leading-tight">MISI ARSITEK BANGUN DATAR</h1>
+                    <p class="text-xs md:text-sm font-bold text-slate-300">Matematika Kelas 1 SD • Bengkel Geometri</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Audio & Tes Suara -->
+            <div class="flex items-center gap-2">
+                <button onclick="speakText('Halo Arsitek Cilik! Ayo kita belajar mengenal bangun datar bersama!')" class="btn-canva bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#0F172A] px-3 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-1.5 border-2 border-[#0F172A]">
+                    <span>🗣️</span> Tes Suara
+                </button>
+                <button id="btn-sound" onclick="toggleSound()" class="btn-canva bg-[#FACC15] hover:bg-[#EAB308] text-[#0F172A] px-3.5 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-1.5 border-2 border-[#0F172A]">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text">Suara Aktif</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NAVIGASI 4 TAB MISI -->
+        <nav class="max-w-6xl mx-auto px-3 pb-3 pt-1">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active btn-canva bg-[#2563EB] text-white py-2.5 px-3 rounded-xl font-fredoka font-semibold text-sm md:text-base flex items-center justify-center gap-2 border-2 border-white">
+                    <span>📐</span> 1. Kenali Bentuk
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn btn-canva bg-[#0D9488] text-white py-2.5 px-3 rounded-xl font-fredoka font-semibold text-sm md:text-base flex items-center justify-center gap-2 border-2 border-slate-700 opacity-85">
+                    <span>🧰</span> 2. Sortir Bengkel
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn btn-canva bg-[#EA580C] text-white py-2.5 px-3 rounded-xl font-fredoka font-semibold text-sm md:text-base flex items-center justify-center gap-2 border-2 border-slate-700 opacity-85">
+                    <span>🏗️</span> 3. Susun & Urai
+                </button>
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn btn-canva bg-[#FACC15] text-[#0F172A] py-2.5 px-3 rounded-xl font-fredoka font-semibold text-sm md:text-base flex items-center justify-center gap-2 border-2 border-slate-700 opacity-85">
+                    <span>🏆</span> 4. Tanding 2 Juara
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-6xl mx-auto px-4 pt-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: KENALI BENTUK (DENGAN PELAFALAN SUARA OTOMATIS) -->
+        <!-- ===================================================================== -->
+        <section id="tab-1" class="tab-content space-y-6">
+            <!-- Instruksi dengan Tombol Suara -->
+            <div class="card-blueprint rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#F8FAFC]">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-[#2563EB] text-white flex items-center justify-center text-2xl shrink-0 border-2 border-[#0F172A]">👷</div>
+                    <div>
+                        <h2 class="text-lg md:text-xl font-bold text-[#0F172A]">Misi 1: Kenali Bentuk Dasar Arsitek</h2>
+                        <p class="text-sm md:text-base text-slate-700 font-bold">Klik kartu bentuk di bawah untuk mendengar namanya, lalu tekan tombol hitung sisi & sudut!</p>
+                    </div>
+                </div>
+                <button onclick="speakText('Pilih salah satu kartu bentuk: Segitiga, Segi Empat, atau Lingkaran untuk mendengarkan nama dan ciri-cirinya!')" class="btn-canva bg-[#FACC15] text-[#0F172A] px-4 py-2 rounded-xl font-bold text-sm border-2 border-[#0F172A] shrink-0">
+                    🔊 Dengarkan Petunjuk
+                </button>
+            </div>
+
+            <!-- 3 Kartu Bentuk Utama (Diklik langsung bersuara!) -->
+            <div class="grid grid-cols-3 gap-3 md:gap-6">
+                <button onclick="selectExploreShape('segitiga', true)" id="card-shape-segitiga" class="btn-canva bg-[#FEF2F2] hover:bg-[#FEE2E2] border-3 border-[#0F172A] rounded-2xl p-3 md:p-5 flex flex-col items-center gap-2 ring-4 ring-[#F97316]">
+                    <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 100 100">
+                        <polygon points="50,12 90,86 10,86" fill="#EF4444" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="font-fredoka font-bold text-base md:text-xl text-[#0F172A]">Segitiga</span>
+                    <span class="text-xs font-extrabold bg-[#EF4444] text-white px-2.5 py-0.5 rounded-md">🔊 Klik Suara</span>
+                </button>
+
+                <button onclick="selectExploreShape('segiempat', true)" id="card-shape-segiempat" class="btn-canva bg-[#EFF6FF] hover:bg-[#DBEAFE] border-3 border-[#0F172A] rounded-2xl p-3 md:p-5 flex flex-col items-center gap-2">
+                    <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 100 100">
+                        <rect x="16" y="16" width="68" height="68" fill="#2563EB" stroke="#0F172A" stroke-width="5"/>
+                    </svg>
+                    <span class="font-fredoka font-bold text-base md:text-xl text-[#0F172A]">Segi Empat</span>
+                    <span class="text-xs font-extrabold bg-[#2563EB] text-white px-2.5 py-0.5 rounded-md">🔊 Klik Suara</span>
+                </button>
+
+                <button onclick="selectExploreShape('lingkaran', true)" id="card-shape-lingkaran" class="btn-canva bg-[#FEFCE8] hover:bg-[#FEF9C3] border-3 border-[#0F172A] rounded-2xl p-3 md:p-5 flex flex-col items-center gap-2">
+                    <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="38" fill="#FACC15" stroke="#0F172A" stroke-width="5"/>
+                    </svg>
+                    <span class="font-fredoka font-bold text-base md:text-xl text-[#0F172A]">Lingkaran</span>
+                    <span class="text-xs font-extrabold bg-[#CA8A04] text-white px-2.5 py-0.5 rounded-md">🔊 Klik Suara</span>
+                </button>
+            </div>
+
+            <!-- Meja Kerja Blueprint Tengah -->
+            <div class="card-blueprint rounded-2xl p-5 md:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Area Visualisasi Vektor Datar -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center bg-[#1E293B] rounded-2xl p-6 border-3 border-[#0F172A] min-h-[290px] relative"
+                         style="background-image: linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 20px 20px;">
+                        <div id="explore-svg-stage" class="w-60 h-60 md:w-68 md:h-68 flex items-center justify-center">
+                            <!-- Diisi via JavaScript -->
+                        </div>
+                        <div id="explore-anim-badge" class="mt-3 px-4 py-1.5 rounded-lg bg-[#FACC15] text-[#0F172A] border-2 border-[#0F172A] font-extrabold text-sm md:text-base text-center">
+                            Tekan tombol Hitung Sisi atau Hitung Sudut!
+                        </div>
+                    </div>
+
+                    <!-- Penjelasan & Tombol Interaktif -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-md bg-[#0F172A] text-[#FACC15] font-bold text-xs uppercase tracking-wider mb-1">Kartu Spesifikasi Bentuk</span>
+                                <h3 id="explore-title" class="text-3xl md:text-4xl font-bold text-[#0F172A]">Segitiga</h3>
+                            </div>
+                            <button onclick="speakCurrentShapeInfo()" class="btn-canva bg-[#38BDF8] text-[#0F172A] px-3.5 py-2 rounded-xl font-bold text-sm border-2 border-[#0F172A]">
+                                🔊 Ulangi Suara
+                            </button>
+                        </div>
+
+                        <p id="explore-desc" class="text-base md:text-lg text-slate-700 font-bold leading-relaxed bg-slate-100 p-4 rounded-xl border-2 border-slate-300">
+                            <!-- Diisi via JS -->
+                        </p>
+
+                        <!-- Ringkasan Angka -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-[#ECFDF5] border-3 border-[#0F172A] rounded-xl p-3 text-center">
+                                <div class="text-xs font-extrabold text-[#065F46] uppercase">Jumlah Sisi</div>
+                                <div id="explore-side-count" class="text-2xl md:text-3xl font-fredoka font-bold text-[#059669] mt-0.5">3 Sisi</div>
+                            </div>
+                            <div class="bg-[#FFF7ED] border-3 border-[#0F172A] rounded-xl p-3 text-center">
+                                <div class="text-xs font-extrabold text-[#9A3412] uppercase">Jumlah Sudut</div>
+                                <div id="explore-corner-count" class="text-2xl md:text-3xl font-fredoka font-bold text-[#EA580C] mt-0.5">3 Sudut</div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Hitung Sisi & Sudut Bersuara -->
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button onclick="animateSides()" class="btn-canva flex-1 bg-[#10B981] hover:bg-[#059669] text-white font-fredoka font-bold py-3.5 px-5 rounded-xl text-base md:text-lg flex items-center justify-center gap-2 border-2 border-[#0F172A]">
+                                <span>📏</span> Hitung Sisi
+                            </button>
+                            <button onclick="animateCorners()" class="btn-canva flex-1 bg-[#F97316] hover:bg-[#EA580C] text-white font-fredoka font-bold py-3.5 px-5 rounded-xl text-base md:text-lg flex items-center justify-center gap-2 border-2 border-[#0F172A]">
+                                <span>📍</span> Hitung Sudut
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Benda Sehari-hari (Gaya Vektor Datar Canva) -->
+                <div class="mt-8 pt-6 border-t-3 border-slate-200">
+                    <h4 class="text-lg md:text-xl font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+                        <span>🛠️</span> Contoh Benda Nyata Berbentuk <span id="explore-example-label" class="text-[#EF4444]">Segitiga</span> (Klik untuk dengar namanya):
+                    </h4>
+                    <div id="explore-examples-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Diisi via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: SORTIR BENGKEL (KELOMPOKKAN 9 BENDA) -->
+        <!-- ===================================================================== -->
+        <section id="tab-2" class="tab-content hidden space-y-6">
+            <div class="card-blueprint rounded-2xl p-4 md:p-5 flex flex-col md:flex-row items-center justify-between gap-4 bg-[#F8FAFC]">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-[#0D9488] text-white flex items-center justify-center text-2xl shrink-0 border-2 border-[#0F172A]">🧰</div>
+                    <div>
+                        <h2 class="text-lg md:text-xl font-bold text-[#0F172A]">Misi 2: Sortir Peralatan & Benda Bengkel</h2>
+                        <p class="text-sm text-slate-700 font-bold">Seret benda ke kotak kontainer yang tepat, atau <b>klik benda lalu klik kotaknya</b>.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="speakText('Ayo kelompokkan 9 benda ini ke dalam kotak Segitiga, Segi Empat, atau Lingkaran!')" class="btn-canva bg-[#FACC15] text-[#0F172A] px-3 py-2 rounded-xl font-bold text-xs md:text-sm border-2 border-[#0F172A]">
+                        🔊 Dengarkan
+                    </button>
+                    <div class="bg-[#0F172A] text-[#FACC15] px-4 py-2 rounded-xl font-fredoka font-bold text-base">
+                        Skor: <span id="sort-score">0</span> / 9
+                    </div>
+                    <button onclick="initSortGame()" class="btn-canva bg-[#2563EB] text-white px-3.5 py-2 rounded-xl font-bold text-xs md:text-sm border-2 border-[#0F172A]">
+                        🔄 Acak
+                    </button>
+                </div>
+            </div>
+
+            <div id="sort-feedback" class="hidden rounded-xl p-3.5 text-center font-extrabold text-base border-3 border-[#0F172A]"></div>
+
+            <!-- 3 Kotak Kontainer Proyek -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Kontainer Segitiga -->
+                <div id="zone-segitiga" onclick="handleZoneClick('segitiga')" ondragover="handleDragOver(event, 'segitiga')" ondragleave="handleDragLeave('segitiga')" ondrop="handleDrop(event, 'segitiga')"
+                     class="drop-zone cursor-pointer bg-[#FEF2F2] border-3 border-dashed border-[#EF4444] rounded-2xl p-4 min-h-[195px] flex flex-col items-center justify-between shadow-sm">
+                    <div class="flex items-center gap-2 bg-[#EF4444] text-white px-4 py-1.5 rounded-lg border-2 border-[#0F172A] font-fredoka font-bold text-base">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24"><polygon points="12,3 22,20 2,20" fill="#FACC15" stroke="#0F172A" stroke-width="2"/></svg>
+                        <span>Kontainer Segitiga</span>
+                    </div>
+                    <div id="bucket-segitiga" class="w-full flex flex-wrap justify-center gap-2 my-3 min-h-[70px]">
+                        <span class="text-xs text-[#B91C1C] font-extrabold self-center placeholder-hint">Taruh benda segitiga di sini</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-[#0F172A] bg-white border-2 border-[#0F172A] px-3 py-0.5 rounded-md">3 Sisi • 3 Sudut</span>
+                </div>
+
+                <!-- Kontainer Segi Empat -->
+                <div id="zone-segiempat" onclick="handleZoneClick('segiempat')" ondragover="handleDragOver(event, 'segiempat')" ondragleave="handleDragLeave('segiempat')" ondrop="handleDrop(event, 'segiempat')"
+                     class="drop-zone cursor-pointer bg-[#EFF6FF] border-3 border-dashed border-[#2563EB] rounded-2xl p-4 min-h-[195px] flex flex-col items-center justify-between shadow-sm">
+                    <div class="flex items-center gap-2 bg-[#2563EB] text-white px-4 py-1.5 rounded-lg border-2 border-[#0F172A] font-fredoka font-bold text-base">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="#FACC15" stroke="#0F172A" stroke-width="2"/></svg>
+                        <span>Kontainer Segi Empat</span>
+                    </div>
+                    <div id="bucket-segiempat" class="w-full flex flex-wrap justify-center gap-2 my-3 min-h-[70px]">
+                        <span class="text-xs text-[#1D4ED8] font-extrabold self-center placeholder-hint">Taruh benda segi empat di sini</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-[#0F172A] bg-white border-2 border-[#0F172A] px-3 py-0.5 rounded-md">4 Sisi • 4 Sudut</span>
+                </div>
+
+                <!-- Kontainer Lingkaran -->
+                <div id="zone-lingkaran" onclick="handleZoneClick('lingkaran')" ondragover="handleDragOver(event, 'lingkaran')" ondragleave="handleDragLeave('lingkaran')" ondrop="handleDrop(event, 'lingkaran')"
+                     class="drop-zone cursor-pointer bg-[#FEFCE8] border-3 border-dashed border-[#CA8A04] rounded-2xl p-4 min-h-[195px] flex flex-col items-center justify-between shadow-sm">
+                    <div class="flex items-center gap-2 bg-[#FACC15] text-[#0F172A] px-4 py-1.5 rounded-lg border-2 border-[#0F172A] font-fredoka font-bold text-base">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/></svg>
+                        <span>Kontainer Lingkaran</span>
+                    </div>
+                    <div id="bucket-lingkaran" class="w-full flex flex-wrap justify-center gap-2 my-3 min-h-[70px]">
+                        <span class="text-xs text-[#A16207] font-extrabold self-center placeholder-hint">Taruh benda lingkaran di sini</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-[#0F172A] bg-white border-2 border-[#0F172A] px-3 py-0.5 rounded-md">1 Sisi Lengkung • 0 Sudut</span>
+                </div>
+            </div>
+
+            <!-- Area Kartu Benda -->
+            <div class="card-blueprint rounded-2xl p-5">
+                <h3 class="text-base md:text-lg font-bold text-[#0F172A] mb-3 flex items-center gap-2">
+                    <span>📦</span> Benda-Benda Proyek (Klik untuk mendengar namanya & pilih):
+                </h3>
+                <div id="sort-items-pool" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: SUSUN & URAI BENTUK (TUJUAN JELAS & SILUET TARGET TERARAH) -->
+        <!-- ===================================================================== -->
+        <section id="tab-3" class="tab-content hidden space-y-8">
+            <!-- Penjelasan Tujuan Misi Susun & Urai -->
+            <div class="card-blueprint rounded-2xl p-4 md:p-5 bg-[#FFF7ED] flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-[#EA580C] text-white flex items-center justify-center text-2xl shrink-0 border-2 border-[#0F172A]">🏗️</div>
+                    <div>
+                        <h2 class="text-lg md:text-xl font-bold text-[#0F172A]">Misi 3: Mengurai & Menyusun Bangun Datar</h2>
+                        <p class="text-sm md:text-base text-slate-800 font-bold mt-0.5">
+                            • <b>Mengurai:</b> Memecah gambar benda besar (Kereta/Roket) untuk menghitung bentuk dasar penyusunnya.<br>
+                            • <b>Menyusun:</b> Menggabungkan potongan bentuk kecil ke dalam pola bayangan (Blueprint) menjadi bangunan baru!
+                        </p>
+                    </div>
+                </div>
+                <button onclick="speakText('Dalam misi ini, kamu belajar mengurai gambar besar menjadi bentuk dasar, dan menyusun potongan bentuk ke dalam pola arsitek!')" class="btn-canva bg-[#FACC15] text-[#0F172A] px-4 py-2 rounded-xl font-bold text-sm border-2 border-[#0F172A] shrink-0">
+                    🔊 Dengarkan Tujuan
+                </button>
+            </div>
+
+            <!-- BAGIAN A: MENGURAI BENTUK (DETEKTIF BLUEPRINT) -->
+            <div class="card-blueprint rounded-2xl p-5 md:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-md bg-[#0F172A] text-[#38BDF8] font-bold text-xs uppercase">Bagian A • Mengurai Bentuk</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-[#0F172A] mt-1">🔍 Detektif Blueprint: Hitung Bagian Penyusunnya</h3>
+                        <p class="text-sm text-slate-700 font-bold">Perhatikan gambar di bawah, lalu hitung berapa jumlah Segitiga, Segi Empat, dan Lingkarannya!</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="switchDecomposeModel('kereta')" id="btn-model-kereta" class="btn-canva bg-[#F97316] text-white font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]">🚂 Kereta Proyek</button>
+                        <button onclick="switchDecomposeModel('roket')" id="btn-model-roket" class="btn-canva bg-slate-200 text-[#0F172A] font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]">🚀 Roket</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 bg-[#1E293B] rounded-2xl p-5 border-3 border-[#0F172A] flex items-center justify-center min-h-[250px]" id="decompose-svg-container"
+                         style="background-image: linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 20px 20px;">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <!-- Counter Segitiga -->
+                        <div class="bg-[#FEF2F2] border-2 border-[#0F172A] rounded-xl p-3 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-9 h-9" viewBox="0 0 40 40"><polygon points="20,4 36,34 4,34" fill="#EF4444" stroke="#0F172A" stroke-width="2.5"/></svg>
+                                <span class="font-fredoka font-bold text-[#0F172A] text-lg">Segitiga</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="updateCount('segitiga', -1)" class="btn-canva w-10 h-10 rounded-lg bg-white border-2 border-[#0F172A] font-bold text-xl">-</button>
+                                <span id="count-val-segitiga" class="font-fredoka font-bold text-2xl w-8 text-center">0</span>
+                                <button onclick="updateCount('segitiga', 1)" class="btn-canva w-10 h-10 rounded-lg bg-[#EF4444] text-white border-2 border-[#0F172A] font-bold text-xl">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Counter Segi Empat -->
+                        <div class="bg-[#EFF6FF] border-2 border-[#0F172A] rounded-xl p-3 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-9 h-9" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/></svg>
+                                <span class="font-fredoka font-bold text-[#0F172A] text-lg">Segi Empat</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="updateCount('segiempat', -1)" class="btn-canva w-10 h-10 rounded-lg bg-white border-2 border-[#0F172A] font-bold text-xl">-</button>
+                                <span id="count-val-segiempat" class="font-fredoka font-bold text-2xl w-8 text-center">0</span>
+                                <button onclick="updateCount('segiempat', 1)" class="btn-canva w-10 h-10 rounded-lg bg-[#2563EB] text-white border-2 border-[#0F172A] font-bold text-xl">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Counter Lingkaran -->
+                        <div class="bg-[#FEFCE8] border-2 border-[#0F172A] rounded-xl p-3 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-9 h-9" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#FACC15" stroke="#0F172A" stroke-width="2.5"/></svg>
+                                <span class="font-fredoka font-bold text-[#0F172A] text-lg">Lingkaran</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="updateCount('lingkaran', -1)" class="btn-canva w-10 h-10 rounded-lg bg-white border-2 border-[#0F172A] font-bold text-xl">-</button>
+                                <span id="count-val-lingkaran" class="font-fredoka font-bold text-2xl w-8 text-center">0</span>
+                                <button onclick="updateCount('lingkaran', 1)" class="btn-canva w-10 h-10 rounded-lg bg-[#FACC15] text-[#0F172A] border-2 border-[#0F172A] font-bold text-xl">+</button>
+                            </div>
+                        </div>
+
+                        <button onclick="checkDecomposeAnswer()" class="btn-canva w-full bg-[#10B981] hover:bg-[#059669] text-white font-fredoka font-bold py-3.5 rounded-xl text-lg border-2 border-[#0F172A]">
+                            ✅ Periksa Hitunganku!
+                        </button>
+                        <div id="decompose-feedback" class="hidden p-3 rounded-xl text-center font-extrabold text-sm md:text-base border-2 border-[#0F172A]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN B: MENYUSUN BANGUN SESUAI SILUET TARGET ARSITEK -->
+            <div class="card-blueprint rounded-2xl p-5 md:p-6 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="px-3 py-1 rounded-md bg-[#0F172A] text-[#FACC15] font-bold text-xs uppercase">Bagian B • Menyusun Bentuk Terarah</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-[#0F172A] mt-1">🏛️ Tantangan Arsitek: Rakit Pola Bangunan!</h3>
+                        <p class="text-sm text-slate-700 font-bold">Pilih pola bangunan di samping, lalu klik potongan komponen di bawah untuk memasangnya ke posisi yang pas!</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadAssemblyBlueprint('rumah')" id="btn-bp-rumah" class="btn-canva bg-[#2563EB] text-white font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]">🏠 Pos Jaga</button>
+                        <button onclick="loadAssemblyBlueprint('truk')" id="btn-bp-truk" class="btn-canva bg-slate-200 text-[#0F172A] font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]">🚚 Truk Proyek</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Area Blueprint Target (Siluet Putus-putus) -->
+                    <div class="lg:col-span-7 bg-[#0F172A] rounded-2xl p-5 border-3 border-[#0F172A] flex flex-col items-center justify-center min-h-[280px]"
+                         style="background-image: linear-gradient(to right, rgba(56,189,248,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.15) 1px, transparent 1px); background-size: 20px 20px;">
+                        <div id="assembly-stage" class="w-full max-w-md flex items-center justify-center">
+                            <!-- SVG Siluet Interaktif diisi JS -->
+                        </div>
+                        <p id="assembly-status-text" class="mt-3 text-xs md:text-sm font-extrabold text-[#38BDF8] bg-slate-900/90 px-4 py-1.5 rounded-lg border border-sky-500/40">
+                            Klik potongan bentuk di sebelah kanan untuk memasangnya!
+                        </p>
+                    </div>
+
+                    <!-- Rak Komponen Bangunan -->
+                    <div class="lg:col-span-5 bg-slate-100 rounded-2xl p-4 border-2 border-[#0F172A] space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-fredoka font-bold text-base text-[#0F172A]">🧱 Rak Komponen Tersedia:</h4>
+                            <button onclick="loadAssemblyBlueprint(currentBlueprintKey)" class="text-xs font-extrabold text-[#EA580C] underline">Ulangi Rakit</button>
+                        </div>
+                        <div id="assembly-parts-rack" class="grid grid-cols-2 gap-3">
+                            <!-- Tombol komponen diisi via JS -->
+                        </div>
+                        <div id="assembly-complete-banner" class="hidden bg-[#10B981] text-white p-3.5 rounded-xl border-2 border-[#0F172A] text-center font-extrabold text-sm">
+                            🎉 KEREN! Bangunan berhasil dirakit sempurna!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: KUIS TANDING DUA JUARA (SPLIT-SCREEN 2 PEMAIN + REFLEKSI) -->
+        <!-- ===================================================================== -->
+        <section id="tab-4" class="tab-content hidden space-y-8">
+            <!-- PANEL PENGATURAN / MULAI TANDING 2 JUARA -->
+            <div id="duel-setup-screen" class="card-blueprint rounded-2xl p-6 md:p-8 max-w-3xl mx-auto text-center space-y-6">
+                <div class="inline-flex items-center gap-2 bg-[#0F172A] text-[#FACC15] px-4 py-1.5 rounded-lg font-fredoka font-bold text-sm">
+                    <span>⚔️</span> ARENA KOMPETISI KELAS 1 SD
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-[#0F172A]">Kuis Tanding Dua Juara!</h2>
+                <p class="text-sm md:text-base text-slate-700 font-bold max-w-xl mx-auto">
+                    Ayo maju berdua ke depan layar! Dengarkan soalnya, lalu siapa yang <b>paling cepat menekan jawaban benar</b> akan mendapatkan poin juara!
+                </p>
+
+                <!-- Input Nama Pemain 1 & Pemain 2 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+                    <div class="bg-[#EFF6FF] border-3 border-[#2563EB] rounded-2xl p-4 space-y-2">
+                        <label class="font-fredoka font-bold text-[#1D4ED8] text-base flex items-center gap-2">
+                            <span>🔵</span> Nama Juara 1 (Tim Biru)
+                        </label>
+                        <input id="p1-name-input" type="text" value="Pemain 1" maxlength="14"
+                               class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#0F172A] font-bold text-[#0F172A] bg-white focus:outline-none">
+                    </div>
+
+                    <div class="bg-[#FFF7ED] border-3 border-[#EA580C] rounded-2xl p-4 space-y-2">
+                        <label class="font-fredoka font-bold text-[#C2410C] text-base flex items-center gap-2">
+                            <span>🟠</span> Nama Juara 2 (Tim Oranye)
+                        </label>
+                        <input id="p2-name-input" type="text" value="Pemain 2" maxlength="14"
+                               class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#0F172A] font-bold text-[#0F172A] bg-white focus:outline-none">
+                    </div>
+                </div>
+
+                <button onclick="startDuelGame()" class="btn-canva bg-[#10B981] hover:bg-[#059669] text-white font-fredoka font-bold text-xl px-8 py-4 rounded-2xl border-2 border-[#0F172A]">
+                    🚀 MULAI PERTANDINGAN!
+                </button>
+            </div>
+
+            <!-- ARENA PERTANDINGAN AKTIF (SPLIT-SCREEN PEMAIN 1 VS PEMAIN 2) -->
+            <div id="duel-arena-screen" class="hidden space-y-4">
+                <!-- Papan Skor Atas -->
+                <div class="card-blueprint rounded-2xl p-3 md:p-4 bg-[#0F172A] text-white flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 md:gap-3 bg-[#2563EB] px-3 md:px-5 py-2 rounded-xl border-2 border-white">
+                        <span class="text-xl">🔵</span>
+                        <div>
+                            <div id="p1-display-name" class="text-xs md:text-sm font-extrabold uppercase">Pemain 1</div>
+                            <div id="p1-score-val" class="text-xl md:text-2xl font-fredoka font-bold text-[#FACC15]">0</div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <span class="bg-[#FACC15] text-[#0F172A] font-fredoka font-bold px-3 py-1 rounded-lg text-xs md:text-sm">
+                            RONDE <span id="duel-round-num">1</span> / 6
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 md:gap-3 bg-[#EA580C] px-3 md:px-5 py-2 rounded-xl border-2 border-white">
+                        <div class="text-right">
+                            <div id="p2-display-name" class="text-xs md:text-sm font-extrabold uppercase">Pemain 2</div>
+                            <div id="p2-score-val" class="text-xl md:text-2xl font-fredoka font-bold text-[#FACC15]">0</div>
+                        </div>
+                        <span class="text-xl">🟠</span>
+                    </div>
+                </div>
+
+                <!-- Kartu Soal Pusat -->
+                <div class="card-blueprint rounded-2xl p-4 md:p-5 text-center space-y-3">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <div id="duel-illustration" class="w-28 h-28 bg-slate-100 rounded-xl border-2 border-[#0F172A] flex items-center justify-center p-2 shrink-0">
+                            <!-- SVG Soal -->
+                        </div>
+                        <div class="space-y-2 text-center sm:text-left">
+                            <h3 id="duel-question-text" class="text-lg md:text-2xl font-bold text-[#0F172A]">
+                                Pertanyaan Tanding di sini
+                            </h3>
+                            <button onclick="speakCurrentDuelQuestion()" class="btn-canva bg-[#FACC15] text-[#0F172A] px-3.5 py-1.5 rounded-lg font-bold text-xs md:text-sm border-2 border-[#0F172A]">
+                                🔊 Bacakan Soal Lagi
+                            </button>
+                        </div>
+                    </div>
+                    <div id="duel-round-banner" class="hidden p-2.5 rounded-xl font-extrabold text-sm md:text-base border-2 border-[#0F172A]"></div>
+                </div>
+
+                <!-- Panel Tombol Split-Screen: Kiri (Pemain 1 Biru) vs Kanan (Pemain 2 Oranye) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Zona Pemain 1 -->
+                    <div id="p1-panel" class="bg-[#EFF6FF] border-4 border-[#2563EB] rounded-2xl p-4 space-y-3 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="font-fredoka font-bold text-[#1D4ED8] text-lg">🔵 <span id="p1-panel-label">Pemain 1</span></span>
+                            <span id="p1-status-badge" class="text-xs font-extrabold bg-white border border-[#2563EB] px-2.5 py-1 rounded-md text-[#1D4ED8]">Siap Menjawab!</span>
+                        </div>
+                        <div id="p1-options-grid" class="grid grid-cols-1 gap-2.5">
+                            <!-- Tombol Jawaban Pemain 1 -->
+                        </div>
+                    </div>
+
+                    <!-- Zona Pemain 2 -->
+                    <div id="p2-panel" class="bg-[#FFF7ED] border-4 border-[#EA580C] rounded-2xl p-4 space-y-3 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="font-fredoka font-bold text-[#C2410C] text-lg">🟠 <span id="p2-panel-label">Pemain 2</span></span>
+                            <span id="p2-status-badge" class="text-xs font-extrabold bg-white border border-[#EA580C] px-2.5 py-1 rounded-md text-[#C2410C]">Siap Menjawab!</span>
+                        </div>
+                        <div id="p2-options-grid" class="grid grid-cols-1 gap-2.5">
+                            <!-- Tombol Jawaban Pemain 2 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYAR PODIUM HASIL TANDING 2 JUARA -->
+            <div id="duel-result-screen" class="hidden card-blueprint rounded-2xl p-6 md:p-8 max-w-3xl mx-auto text-center space-y-6">
+                <div class="text-6xl">🏆</div>
+                <h2 id="duel-winner-headline" class="text-2xl md:text-3xl font-bold text-[#0F172A]">Pemenang Pertandingan!</h2>
+
+                <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+                    <div class="bg-[#EFF6FF] border-3 border-[#2563EB] rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-[#1D4ED8] uppercase" id="res-p1-name">Pemain 1</div>
+                        <div class="text-3xl font-fredoka font-bold text-[#0F172A] mt-1" id="res-p1-score">0 Poin</div>
+                    </div>
+                    <div class="bg-[#FFF7ED] border-3 border-[#EA580C] rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-[#C2410C] uppercase" id="res-p2-name">Pemain 2</div>
+                        <div class="text-3xl font-fredoka font-bold text-[#0F172A] mt-1" id="res-p2-score">0 Poin</div>
+                    </div>
+                </div>
+
+                <button onclick="resetDuelToSetup()" class="btn-canva bg-[#2563EB] text-white font-fredoka font-bold px-6 py-3 rounded-xl text-base border-2 border-[#0F172A]">
+                    🔄 Main Tanding Lagi
+                </button>
+            </div>
+
+            <!-- REFLEKSI DIRI SISWA -->
+            <div class="card-blueprint rounded-2xl p-5 md:p-6 max-w-3xl mx-auto text-center space-y-4">
+                <span class="px-3 py-1 rounded-md bg-[#0F172A] text-[#FACC15] font-bold text-xs uppercase">Refleksi Diri Arsitek Cilik</span>
+                <h3 class="text-xl md:text-2xl font-bold text-[#0F172A]">Bagaimana Pemahamanmu Hari Ini?</h3>
+                <div class="grid grid-cols-3 gap-3 md:gap-5 pt-1">
+                    <button onclick="selectReflection('mantap')" id="ref-mantap" class="btn-canva bg-[#ECFDF5] border-2 border-[#0F172A] rounded-2xl p-3.5 flex flex-col items-center gap-1.5">
+                        <span class="text-4xl">😎</span>
+                        <span class="font-fredoka font-bold text-xs md:text-base text-[#065F46]">Sangat Paham!</span>
+                    </button>
+                    <button onclick="selectReflection('lumayan')" id="ref-lumayan" class="btn-canva bg-[#EFF6FF] border-2 border-[#0F172A] rounded-2xl p-3.5 flex flex-col items-center gap-1.5">
+                        <span class="text-4xl">🙂</span>
+                        <span class="font-fredoka font-bold text-xs md:text-base text-[#1E40AF]">Cukup Paham</span>
+                    </button>
+                    <button onclick="selectReflection('latihan')" id="ref-latihan" class="btn-canva bg-[#FEFCE8] border-2 border-[#0F172A] rounded-2xl p-3.5 flex flex-col items-center gap-1.5">
+                        <span class="text-4xl">🤔</span>
+                        <span class="font-fredoka font-bold text-xs md:text-base text-[#854D0E]">Ingin Berlatih Lagi</span>
+                    </button>
+                </div>
+                <div id="reflection-response" class="hidden bg-slate-100 border-2 border-[#0F172A] rounded-xl p-3.5 text-[#0F172A] font-extrabold text-sm md:text-base"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA JAVASCRIPT INTERAKTIF & AUDIO BAHASA INDONESIA -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =========================================================================
+           1. SISTEM AUDIO GANDA: WEB SPEECH API ('id-ID') + WEB AUDIO API
+           ========================================================================= */
+        let soundEnabled = true;
+        let indoVoice = null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        // Muat daftar suara Bahasa Indonesia di browser
+        function loadIndonesianVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            indoVoice = voices.find(v => v.lang.toLowerCase().includes('id-id')) ||
+                        voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+                        null;
+        }
+
+        if ('speechSynthesis' in window) {
+            loadIndonesianVoice();
+            window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
+        }
+
+        function speakText(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                if (indoVoice) utterance.voice = indoVoice;
+                utterance.rate = 0.92;  // Kecepatan jelas & ramah anak kelas 1 SD
+                utterance.pitch = 1.08;
+                utterance.volume = 1.0;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                // Fallback diam jika speechSynthesis tidak didukung
+            }
+        }
+
+        function initAudioCtx() {
+            if (!audioCtx && AudioCtx) {
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.14, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.22, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playClickSound() {
+            playTone(580, 'triangle', 0.08);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.12, 0);
+            playTone(659.25, 'sine', 0.12, 0.09);
+            playTone(783.99, 'sine', 0.24, 0.18);
+        }
+
+        function playErrorSound() {
+            playTone(230, 'sawtooth', 0.16, 0);
+            playTone(185, 'sawtooth', 0.2, 0.13);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                text.textContent = 'Suara Aktif';
+                speakText('Suara diaktifkan!');
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'Suara Bisu';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 70, spread: 75, origin: { y: 0.65 } });
+            }
+        }
+
+        /* =========================================================================
+           2. NAVIGASI TAB
+           ========================================================================= */
+        function switchTab(tabIndex) {
+            playClickSound();
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabIndex}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                if (idx + 1 === tabIndex) {
+                    btn.classList.add('active');
+                    btn.classList.remove('opacity-85');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('opacity-85');
+                }
+            });
+        }
+
+        /* =========================================================================
+           3. TAB 1: KENALI BENTUK (SUARA OTOMATIS SAAT DIKLIK)
+           ========================================================================= */
+        let currentExploreShape = 'segitiga';
+
+        const shapeData = {
+            segitiga: {
+                title: 'Segitiga',
+                colorClass: 'text-[#EF4444]',
+                speechIntro: 'Segitiga! Segitiga memiliki tiga sisi dan tiga sudut.',
+                desc: 'Segitiga adalah bangun datar yang memiliki <span class="text-[#EF4444] font-extrabold">3 sisi</span> lurus dan <span class="text-[#EA580C] font-extrabold">3 sudut</span> (titik pojok).',
+                sides: '3 Sisi',
+                corners: '3 Sudut',
+                baseSvg: `
+                    <svg id="stage-svg" class="w-full h-full" viewBox="0 0 240 240">
+                        <polygon points="120,30 210,195 30,195" fill="#EF4444" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+                        <g id="svg-overlay-layer"></g>
+                    </svg>
+                `,
+                examples: [
+                    {
+                        name: 'Penggaris Segitiga',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><polygon points="16,84 84,84 16,16" fill="#38BDF8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/><polygon points="28,72 58,72 28,42" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/></svg>`
+                    },
+                    {
+                        name: 'Rambu Lalu Lintas',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><polygon points="50,12 90,84 10,84" fill="#FACC15" stroke="#EF4444" stroke-width="7" stroke-linejoin="round"/><rect x="47" y="38" width="6" height="22" fill="#0F172A"/><circle cx="50" cy="69" r="3.5" fill="#0F172A"/></svg>`
+                    },
+                    {
+                        name: 'Potongan Pizza',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><polygon points="50,14 84,82 16,82" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/><line x1="14" y1="82" x2="86" y2="82" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="45" r="5" fill="#EF4444"/><circle cx="38" cy="66" r="5" fill="#EF4444"/><circle cx="60" cy="64" r="5" fill="#EF4444"/></svg>`
+                    }
+                ]
+            },
+            segiempat: {
+                title: 'Segi Empat',
+                colorClass: 'text-[#2563EB]',
+                speechIntro: 'Segi Empat! Segi empat memiliki empat sisi dan empat sudut.',
+                desc: 'Segi empat adalah bangun datar yang memiliki <span class="text-[#2563EB] font-extrabold">4 sisi</span> lurus dan <span class="text-[#EA580C] font-extrabold">4 sudut</span> (titik pojok).',
+                sides: '4 Sisi',
+                corners: '4 Sudut',
+                baseSvg: `
+                    <svg id="stage-svg" class="w-full h-full" viewBox="0 0 240 240">
+                        <rect x="40" y="40" width="160" height="160" fill="#2563EB" stroke="#FFFFFF" stroke-width="6"/>
+                        <g id="svg-overlay-layer"></g>
+                    </svg>
+                `,
+                examples: [
+                    {
+                        name: 'Pintu Rumah',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><rect x="28" y="10" width="44" height="80" fill="#D97706" stroke="#0F172A" stroke-width="4"/><rect x="35" y="18" width="30" height="28" fill="#BAE6FD" stroke="#0F172A" stroke-width="2.5"/><circle cx="64" cy="54" r="3.5" fill="#FACC15" stroke="#0F172A" stroke-width="1.5"/></svg>`
+                    },
+                    {
+                        name: 'Jendela Kelas',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="#38BDF8" stroke="#0F172A" stroke-width="4"/><line x1="50" y1="18" x2="50" y2="82" stroke="#0F172A" stroke-width="4"/><line x1="18" y1="50" x2="82" y2="50" stroke="#0F172A" stroke-width="4"/></svg>`
+                    },
+                    {
+                        name: 'Layangan',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><polygon points="50,10 82,42 50,88 18,42" fill="#F97316" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/><line x1="50" y1="10" x2="50" y2="88" stroke="#0F172A" stroke-width="2.5"/><line x1="18" y1="42" x2="82" y2="42" stroke="#0F172A" stroke-width="2.5"/></svg>`
+                    }
+                ]
+            },
+            lingkaran: {
+                title: 'Lingkaran',
+                colorClass: 'text-[#CA8A04]',
+                speechIntro: 'Lingkaran! Lingkaran memiliki satu sisi lengkung dan nol sudut.',
+                desc: 'Lingkaran adalah bangun datar yang hanya memiliki <span class="text-[#CA8A04] font-extrabold">1 sisi lengkung</span> dan <span class="text-[#0F172A] font-extrabold">tidak memiliki sudut</span> (0 sudut).',
+                sides: '1 Sisi Lengkung',
+                corners: '0 Sudut',
+                baseSvg: `
+                    <svg id="stage-svg" class="w-full h-full" viewBox="0 0 240 240">
+                        <circle cx="120" cy="120" r="85" fill="#FACC15" stroke="#FFFFFF" stroke-width="6"/>
+                        <g id="svg-overlay-layer"></g>
+                    </svg>
+                `,
+                examples: [
+                    {
+                        name: 'Jam Dinding',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/><circle cx="50" cy="50" r="31" fill="none" stroke="#EF4444" stroke-width="3"/><line x1="50" y1="50" x2="50" y2="26" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="68" y2="50" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/></svg>`
+                    },
+                    {
+                        name: 'Uang Koin',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#FACC15" stroke="#0F172A" stroke-width="4"/><circle cx="50" cy="50" r="27" fill="none" stroke="#0F172A" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="57" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="20" fill="#0F172A">500</text></svg>`
+                    },
+                    {
+                        name: 'Roda Mobil',
+                        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#334155" stroke="#0F172A" stroke-width="5"/><circle cx="50" cy="50" r="18" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="#FACC15"/></svg>`
+                    }
+                ]
+            }
+        };
+
+        function selectExploreShape(shapeKey, withVoice = false) {
+            playClickSound();
+            currentExploreShape = shapeKey;
+            const data = shapeData[shapeKey];
+
+            if (withVoice) {
+                speakText(data.speechIntro);
+            }
+
+            ['segitiga', 'segiempat', 'lingkaran'].forEach(key => {
+                const card = document.getElementById(`card-shape-${key}`);
+                if (key === shapeKey) {
+                    card.classList.add('ring-4', 'ring-[#F97316]');
+                } else {
+                    card.classList.remove('ring-4', 'ring-[#F97316]');
+                }
+            });
+
+            document.getElementById('explore-title').textContent = data.title;
+            document.getElementById('explore-desc').innerHTML = data.desc;
+            document.getElementById('explore-side-count').textContent = data.sides;
+            document.getElementById('explore-corner-count').textContent = data.corners;
+            document.getElementById('explore-svg-stage').innerHTML = data.baseSvg;
+            document.getElementById('explore-anim-badge').textContent = 'Klik "Hitung Sisi" atau "Hitung Sudut"!';
+
+            const exLabel = document.getElementById('explore-example-label');
+            exLabel.textContent = data.title;
+            exLabel.className = data.colorClass;
+
+            const grid = document.getElementById('explore-examples-grid');
+            grid.innerHTML = data.examples.map(item => `
+                <button onclick="speakText('Ini adalah ${item.name}, berbentuk ${data.title}')" class="btn-canva bg-slate-50 hover:bg-[#FEFCE8] border-2 border-[#0F172A] rounded-xl p-4 flex flex-col items-center text-center gap-2">
+                    <div>${item.svg}</div>
+                    <span class="font-fredoka font-bold text-[#0F172A] text-base">🔊 ${item.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function speakCurrentShapeInfo() {
+            speakText(shapeData[currentExploreShape].speechIntro);
+        }
+
+        function animateSides() {
+            const overlay = document.getElementById('svg-overlay-layer');
+            const badge = document.getElementById('explore-anim-badge');
+            if (!overlay) return;
+            overlay.innerHTML = '';
+            const numWords = ['Satu', 'Dua', 'Tiga', 'Empat'];
+
+            if (currentExploreShape === 'segitiga') {
+                const lines = [
+                    { x1: 120, y1: 30, x2: 210, y2: 195, lx: 184, ly: 105, num: '1' },
+                    { x1: 210, y1: 195, x2: 30, y2: 195, lx: 120, ly: 222, num: '2' },
+                    { x1: 30, y1: 195, x2: 120, y2: 30, lx: 56, ly: 105, num: '3' }
+                ];
+                lines.forEach((l, i) => {
+                    setTimeout(() => {
+                        playTone(440 + i * 110, 'sine', 0.14);
+                        speakText(numWords[i]);
+                        overlay.innerHTML += `
+                            <line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#10B981" stroke-width="11" stroke-linecap="round" class="animate-stroke"/>
+                            <circle cx="${l.lx}" cy="${l.ly}" r="15" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+                            <text x="${l.lx}" y="${l.ly + 6}" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="16">${l.num}</text>
+                        `;
+                        badge.textContent = `Menghitung Sisi: ${i + 1} Sisi`;
+                    }, i * 650);
+                });
+            } else if (currentExploreShape === 'segiempat') {
+                const lines = [
+                    { x1: 40, y1: 40, x2: 200, y2: 40, lx: 120, ly: 20, num: '1' },
+                    { x1: 200, y1: 40, x2: 200, y2: 200, lx: 220, ly: 120, num: '2' },
+                    { x1: 200, y1: 200, x2: 40, y2: 200, lx: 120, ly: 224, num: '3' },
+                    { x1: 40, y1: 200, x2: 40, y2: 40, lx: 20, ly: 120, num: '4' }
+                ];
+                lines.forEach((l, i) => {
+                    setTimeout(() => {
+                        playTone(440 + i * 90, 'sine', 0.14);
+                        speakText(numWords[i]);
+                        overlay.innerHTML += `
+                            <line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#10B981" stroke-width="11" stroke-linecap="round" class="animate-stroke"/>
+                            <circle cx="${l.lx}" cy="${l.ly}" r="14" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+                            <text x="${l.lx}" y="${l.ly + 5}" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="15">${l.num}</text>
+                        `;
+                        badge.textContent = `Menghitung Sisi: ${i + 1} Sisi`;
+                    }, i * 650);
+                });
+            } else if (currentExploreShape === 'lingkaran') {
+                playSuccessSound();
+                speakText('Satu sisi lengkung penuh!');
+                overlay.innerHTML = `
+                    <circle cx="120" cy="120" r="85" fill="none" stroke="#10B981" stroke-width="11" class="animate-stroke"/>
+                    <rect x="58" y="102" width="124" height="36" rx="8" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+                    <text x="120" y="125" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="15">1 Sisi Lengkung</text>
+                `;
+                badge.textContent = 'Lingkaran punya 1 sisi lengkung!';
+            }
+        }
+
+        function animateCorners() {
+            const overlay = document.getElementById('svg-overlay-layer');
+            const badge = document.getElementById('explore-anim-badge');
+            if (!overlay) return;
+            overlay.innerHTML = '';
+            const numWords = ['Satu', 'Dua', 'Tiga', 'Empat'];
+
+            if (currentExploreShape === 'segitiga') {
+                const pts = [
+                    { x: 120, y: 30, num: '1' },
+                    { x: 210, y: 195, num: '2' },
+                    { x: 30, y: 195, num: '3' }
+                ];
+                pts.forEach((p, i) => {
+                    setTimeout(() => {
+                        playTone(523 + i * 120, 'triangle', 0.16);
+                        speakText(numWords[i]);
+                        overlay.innerHTML += `
+                            <circle cx="${p.x}" cy="${p.y}" r="18" fill="#F97316" stroke="#0F172A" stroke-width="3" class="corner-dot"/>
+                            <text x="${p.x}" y="${p.y + 6}" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="16">${p.num}</text>
+                        `;
+                        badge.textContent = `Menghitung Sudut: ${i + 1} Sudut`;
+                    }, i * 650);
+                });
+            } else if (currentExploreShape === 'segiempat') {
+                const pts = [
+                    { x: 40, y: 40, num: '1' },
+                    { x: 200, y: 40, num: '2' },
+                    { x: 200, y: 200, num: '3' },
+                    { x: 40, y: 200, num: '4' }
+                ];
+                pts.forEach((p, i) => {
+                    setTimeout(() => {
+                        playTone(523 + i * 100, 'triangle', 0.16);
+                        speakText(numWords[i]);
+                        overlay.innerHTML += `
+                            <circle cx="${p.x}" cy="${p.y}" r="18" fill="#F97316" stroke="#0F172A" stroke-width="3" class="corner-dot"/>
+                            <text x="${p.x}" y="${p.y + 6}" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="16">${p.num}</text>
+                        `;
+                        badge.textContent = `Menghitung Sudut: ${i + 1} Sudut`;
+                    }, i * 650);
+                });
+            } else if (currentExploreShape === 'lingkaran') {
+                playErrorSound();
+                speakText('Nol sudut! Lingkaran tidak memiliki sudut.');
+                overlay.innerHTML = `
+                    <rect x="42" y="102" width="156" height="36" rx="8" fill="#EF4444" stroke="#0F172A" stroke-width="2"/>
+                    <text x="120" y="125" text-anchor="middle" fill="white" font-family="Fredoka" font-weight="bold" font-size="15">0 Sudut (Tidak Pojok)</text>
+                `;
+                badge.textContent = 'Lingkaran tidak memiliki sudut!';
+            }
+        }
+
+        /* =========================================================================
+           4. TAB 2: SORTIR BENGKEL (9 BENDA VEKTOR DATAR CANVA)
+           ========================================================================= */
+        const sortItemsData = [
+            {
+                id: 'item-klip',
+                name: 'Penjepit Kertas',
+                shape: 'segitiga',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><polygon points="30,8 52,50 8,50" fill="none" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/><polygon points="30,19 42,43 18,43" fill="none" stroke="#64748B" stroke-width="3" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 'item-hiasan',
+                name: 'Hiasan Dinding',
+                shape: 'segitiga',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><line x1="10" y1="12" x2="50" y2="12" stroke="#0F172A" stroke-width="3.5"/><polygon points="15,12 45,12 30,48" fill="#F97316" stroke="#0F172A" stroke-width="3"/><circle cx="30" cy="26" r="4" fill="#FACC15" stroke="#0F172A" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'item-rambu-tri',
+                name: 'Rambu Segitiga',
+                shape: 'segitiga',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><polygon points="30,8 54,50 6,50" fill="#FACC15" stroke="#EF4444" stroke-width="5" stroke-linejoin="round"/><text x="30" y="43" text-anchor="middle" font-weight="bold" font-size="18" fill="#0F172A">!</text></svg>`
+            },
+            {
+                id: 'item-beker',
+                name: 'Jam Beker',
+                shape: 'segiempat',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><rect x="12" y="14" width="36" height="36" fill="#38BDF8" stroke="#0F172A" stroke-width="3.5"/><rect x="18" y="20" width="24" height="24" fill="white" stroke="#0F172A" stroke-width="2"/><line x1="30" y1="32" x2="30" y2="24" stroke="#0F172A" stroke-width="2.5"/><line x1="30" y1="32" x2="37" y2="32" stroke="#0F172A" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'item-rambu-sq',
+                name: 'Rambu Kotak',
+                shape: 'segiempat',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" fill="#2563EB" stroke="#0F172A" stroke-width="3.5"/><text x="30" y="38" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="22" fill="white">P</text></svg>`
+            },
+            {
+                id: 'item-layangan',
+                name: 'Layangan',
+                shape: 'segiempat',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><polygon points="30,6 50,26 30,54 10,26" fill="#0D9488" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/><line x1="30" y1="6" x2="30" y2="54" stroke="#FACC15" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'item-jam-bulat',
+                name: 'Jam Dinding',
+                shape: 'lingkaran',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="white" stroke="#0F172A" stroke-width="4"/><circle cx="30" cy="30" r="18" fill="none" stroke="#EF4444" stroke-width="2.5"/><line x1="30" y1="30" x2="30" y2="16" stroke="#0F172A" stroke-width="3"/><line x1="30" y1="30" x2="40" y2="30" stroke="#0F172A" stroke-width="3"/></svg>`
+            },
+            {
+                id: 'item-roda',
+                name: 'Roda Truk',
+                shape: 'lingkaran',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="#334155" stroke="#0F172A" stroke-width="4"/><circle cx="30" cy="30" r="10" fill="#94A3B8" stroke="#0F172A" stroke-width="2.5"/><circle cx="30" cy="30" r="3.5" fill="#FACC15"/></svg>`
+            },
+            {
+                id: 'item-kancing',
+                name: 'Kancing Baju',
+                shape: 'lingkaran',
+                svg: `<svg class="w-12 h-12" viewBox="0 0 60 60"><circle cx="30" cy="30" r="21" fill="#FACC15" stroke="#0F172A" stroke-width="3.5"/><circle cx="25" cy="25" r="2.5" fill="#0F172A"/><circle cx="35" cy="25" r="2.5" fill="#0F172A"/><circle cx="25" cy="35" r="2.5" fill="#0F172A"/><circle cx="35" cy="35" r="2.5" fill="#0F172A"/></svg>`
+            }
+        ];
+
+        let sortScore = 0;
+        let selectedItemId = null;
+
+        function initSortGame() {
+            sortScore = 0;
+            selectedItemId = null;
+            document.getElementById('sort-score').textContent = '0';
+            document.getElementById('sort-feedback').classList.add('hidden');
+
+            document.getElementById('bucket-segitiga').innerHTML = `<span class="text-xs text-[#B91C1C] font-extrabold self-center placeholder-hint">Taruh benda segitiga di sini</span>`;
+            document.getElementById('bucket-segiempat').innerHTML = `<span class="text-xs text-[#1D4ED8] font-extrabold self-center placeholder-hint">Taruh benda segi empat di sini</span>`;
+            document.getElementById('bucket-lingkaran').innerHTML = `<span class="text-xs text-[#A16207] font-extrabold self-center placeholder-hint">Taruh benda lingkaran di sini</span>`;
+
+            const shuffled = [...sortItemsData].sort(() => Math.random() - 0.5);
+            const pool = document.getElementById('sort-items-pool');
+            pool.innerHTML = shuffled.map(item => `
+                <div id="${item.id}" draggable="true"
+                     ondragstart="handleDragStart(event, '${item.id}')"
+                     onclick="handleItemSelect('${item.id}')"
+                     class="draggable-card bg-slate-50 hover:bg-[#FEFCE8] border-2 border-[#0F172A] rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-xs">
+                    ${item.svg}
+                    <span class="text-xs font-extrabold text-[#0F172A] leading-tight">${item.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function handleDragStart(ev, itemId) {
+            ev.dataTransfer.setData('text/plain', itemId);
+            selectItemVisual(itemId);
+        }
+
+        function handleDragOver(ev, zoneShape) {
+            ev.preventDefault();
+            document.getElementById(`zone-${zoneShape}`).classList.add('drag-over');
+        }
+
+        function handleDragLeave(zoneShape) {
+            document.getElementById(`zone-${zoneShape}`).classList.remove('drag-over');
+        }
+
+        function handleDrop(ev, zoneShape) {
+            ev.preventDefault();
+            document.getElementById(`zone-${zoneShape}`).classList.remove('drag-over');
+            const itemId = ev.dataTransfer.getData('text/plain');
+            if (itemId) evaluateSortAttempt(itemId, zoneShape);
+        }
+
+        function handleItemSelect(itemId) {
+            playClickSound();
+            selectItemVisual(itemId);
+            const item = sortItemsData.find(i => i.id === itemId);
+            speakText(item.name);
+            showSortFeedback(`Kamu memilih "${item.name}". Sekarang klik kontainer bentuk yang sesuai!`, 'bg-[#FEFCE8] text-[#0F172A]');
+        }
+
+        function selectItemVisual(itemId) {
+            selectedItemId = itemId;
+            document.querySelectorAll('.draggable-card').forEach(el => el.classList.remove('selected-item'));
+            const card = document.getElementById(itemId);
+            if (card) card.classList.add('selected-item');
+        }
+
+        function handleZoneClick(zoneShape) {
+            if (!selectedItemId) {
+                playClickSound();
+                speakText('Klik salah satu benda di bawah terlebih dahulu!');
+                showSortFeedback('Klik salah satu gambar benda di bawah terlebih dahulu ya!', 'bg-slate-100 text-[#0F172A]');
+                return;
+            }
+            evaluateSortAttempt(selectedItemId, zoneShape);
+        }
+
+        function evaluateSortAttempt(itemId, targetShape) {
+            const item = sortItemsData.find(i => i.id === itemId);
+            const cardEl = document.getElementById(itemId);
+            if (!item || !cardEl) return;
+
+            if (item.shape === targetShape) {
+                playSuccessSound();
+                sortScore++;
+                document.getElementById('sort-score').textContent = sortScore;
+
+                const bucket = document.getElementById(`bucket-${targetShape}`);
+                const hint = bucket.querySelector('.placeholder-hint');
+                if (hint) hint.remove();
+
+                cardEl.remove();
+                selectedItemId = null;
+
+                const badge = document.createElement('div');
+                badge.className = 'bg-white border-2 border-[#0F172A] rounded-lg px-2 py-1 flex items-center gap-1 text-xs font-extrabold text-[#0F172A]';
+                badge.innerHTML = `<span class="w-5 h-5 inline-block">${item.svg.replace('w-12 h-12', 'w-5 h-5')}</span><span>${item.name}</span>`;
+                bucket.appendChild(badge);
+
+                if (sortScore === 9) {
+                    triggerConfetti();
+                    speakText('Luar biasa! Semua benda berhasil disortir dengan tepat!');
+                    showSortFeedback('🎉 MANTAP ARSITEK! Semua 9 benda berhasil dikelompokkan!', 'bg-[#10B981] text-white');
+                } else {
+                    speakText(`Benar! ${item.name} berbentuk ${item.shape === 'segiempat' ? 'segi empat' : item.shape}.`);
+                    showSortFeedback(`✅ Tepat! ${item.name} masuk ke kontainer ${item.shape === 'segiempat' ? 'Segi Empat' : item.shape}!`, 'bg-[#ECFDF5] text-[#065F46]');
+                }
+            } else {
+                playErrorSound();
+                speakText(`Coba perhatikan lagi sisi dan sudut pada ${item.name}.`);
+                cardEl.classList.add('animate-shake');
+                setTimeout(() => cardEl.classList.remove('animate-shake'), 400);
+                showSortFeedback(`💡 Belum pas! Perhatikan lagi sisi dan sudut pada ${item.name}.`, 'bg-[#FEF2F2] text-[#991B1B]');
+            }
+        }
+
+        function showSortFeedback(msg, classes) {
+            const fb = document.getElementById('sort-feedback');
+            fb.className = `rounded-xl p-3.5 text-center font-extrabold text-sm md:text-base border-2 border-[#0F172A] ${classes}`;
+            fb.textContent = msg;
+            fb.classList.remove('hidden');
+        }
+
+        /* =========================================================================
+           5. TAB 3: MENGURAI & MENYUSUN BANGUN TERARAH
+           ========================================================================= */
+        let currentDecomposeModel = 'kereta';
+        let userCounts = { segitiga: 0, segiempat: 0, lingkaran: 0 };
+
+        const decomposeModels = {
+            kereta: {
+                answer: { segitiga: 1, segiempat: 3, lingkaran: 4 },
+                svg: `
+                    <svg class="w-full max-w-md h-auto" viewBox="0 0 360 200">
+                        <line x1="15" y1="175" x2="345" y2="175" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <!-- 1 Segitiga Cerobong -->
+                        <polygon points="75,30 100,75 50,75" fill="#EF4444" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- 3 Segi Empat Badan & Gerbong -->
+                        <rect x="45" y="75" width="95" height="65" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+                        <rect x="140" y="45" width="75" height="95" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
+                        <rect x="230" y="65" width="90" height="75" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+                        <line x1="215" y1="120" x2="230" y2="120" stroke="#F97316" stroke-width="7"/>
+                        <!-- 4 Lingkaran Roda -->
+                        <circle cx="75" cy="150" r="20" fill="#FACC15" stroke="#FFFFFF" stroke-width="3"/>
+                        <circle cx="175" cy="150" r="20" fill="#FACC15" stroke="#FFFFFF" stroke-width="3"/>
+                        <circle cx="252" cy="150" r="20" fill="#FACC15" stroke="#FFFFFF" stroke-width="3"/>
+                        <circle cx="300" cy="150" r="20" fill="#FACC15" stroke="#FFFFFF" stroke-width="3"/>
+                    </svg>
+                `
+            },
+            roket: {
+                answer: { segitiga: 3, segiempat: 1, lingkaran: 1 },
+                svg: `
+                    <svg class="w-full max-w-xs h-auto" viewBox="0 0 240 240">
+                        <!-- 3 Segitiga -->
+                        <polygon points="120,18 165,78 75,78" fill="#EF4444" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="75,135 75,188 35,188" fill="#F97316" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="165,135 165,188 205,188" fill="#F97316" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- 1 Segi Empat -->
+                        <rect x="75" y="78" width="90" height="110" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+                        <!-- 1 Lingkaran -->
+                        <circle cx="120" cy="125" r="22" fill="#FACC15" stroke="#FFFFFF" stroke-width="3"/>
+                    </svg>
+                `
+            }
+        };
+
+        function switchDecomposeModel(modelKey) {
+            playClickSound();
+            currentDecomposeModel = modelKey;
+            userCounts = { segitiga: 0, segiempat: 0, lingkaran: 0 };
+            ['segitiga', 'segiempat', 'lingkaran'].forEach(k => {
+                document.getElementById(`count-val-${k}`).textContent = '0';
+            });
+            document.getElementById('decompose-feedback').classList.add('hidden');
+            document.getElementById('decompose-svg-container').innerHTML = decomposeModels[modelKey].svg;
+
+            const btnKereta = document.getElementById('btn-model-kereta');
+            const btnRoket = document.getElementById('btn-model-roket');
+            if (modelKey === 'kereta') {
+                btnKereta.className = 'btn-canva bg-[#F97316] text-white font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+                btnRoket.className = 'btn-canva bg-slate-200 text-[#0F172A] font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+            } else {
+                btnRoket.className = 'btn-canva bg-[#F97316] text-white font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+                btnKereta.className = 'btn-canva bg-slate-200 text-[#0F172A] font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+            }
+        }
+
+        function updateCount(shape, delta) {
+            playClickSound();
+            userCounts[shape] = Math.max(0, Math.min(10, userCounts[shape] + delta));
+            document.getElementById(`count-val-${shape}`).textContent = userCounts[shape];
+        }
+
+        function checkDecomposeAnswer() {
+            const target = decomposeModels[currentDecomposeModel].answer;
+            const fb = document.getElementById('decompose-feedback');
+            fb.classList.remove('hidden');
+
+            if (userCounts.segitiga === target.segitiga &&
+                userCounts.segiempat === target.segiempat &&
+                userCounts.lingkaran === target.lingkaran) {
+                playSuccessSound();
+                triggerConfetti();
+                speakText('Tepat sekali! Kamu detektif bentuk yang hebat!');
+                fb.className = 'p-3.5 rounded-xl text-center font-extrabold text-sm md:text-base bg-[#10B981] text-white border-2 border-[#0F172A]';
+                fb.textContent = `🎉 TEPAT SEKALI! (${target.segitiga} Segitiga, ${target.segiempat} Segi Empat, ${target.lingkaran} Lingkaran)`;
+            } else {
+                playErrorSound();
+                speakText('Belum pas semua. Ayo hitung lagi tiap bagian gambarnya!');
+                fb.className = 'p-3.5 rounded-xl text-center font-extrabold text-sm md:text-base bg-[#FEF2F2] text-[#991B1B] border-2 border-[#0F172A]';
+                fb.textContent = '🤔 Belum pas semua nih. Yuk hitung lagi pelan-pelan setiap bentuknya!';
+            }
+        }
+
+        /* --- Sub-Bagian B: Tantangan Arsitek (Merakit Siluet Target) --- */
+        let currentBlueprintKey = 'rumah';
+        let assembledSlots = {};
+
+        const assemblyBlueprints = {
+            rumah: {
+                title: 'Pos Jaga Konstruksi',
+                slots: [
+                    { id: 'atap', label: 'Atap Segitiga', shapeType: 'segitiga', color: '#EF4444', svgSlot: `<polygon points="150,25 235,105 65,105" />` },
+                    { id: 'dinding', label: 'Dinding Segi Empat', shapeType: 'segiempat', color: '#2563EB', svgSlot: `<rect x="80" y="105" width="140" height="105" />` },
+                    { id: 'pintu', label: 'Pintu Segi Empat', shapeType: 'segiempat', color: '#F97316', svgSlot: `<rect x="102" y="145" width="38" height="65" />` },
+                    { id: 'jendela', label: 'Jendela Lingkaran', shapeType: 'lingkaran', color: '#FACC15', svgSlot: `<circle cx="180" cy="145" r="20" />` }
+                ],
+                viewBox: '0 0 300 230'
+            },
+            truk: {
+                title: 'Truk Pengangkut Proyek',
+                slots: [
+                    { id: 'bak', label: 'Bak Truk Segi Empat', shapeType: 'segiempat', color: '#F97316', svgSlot: `<rect x="35" y="65" width="135" height="85" />` },
+                    { id: 'kabin', label: 'Kabin Depan Segi Empat', shapeType: 'segiempat', color: '#2563EB', svgSlot: `<rect x="175" y="90" width="75" height="60" />` },
+                    { id: 'kaca', label: 'Kaca Segitiga', shapeType: 'segitiga', color: '#38BDF8', svgSlot: `<polygon points="182,52 242,90 182,90" />` },
+                    { id: 'roda1', label: 'Roda Belakang Lingkaran', shapeType: 'lingkaran', color: '#FACC15', svgSlot: `<circle cx="85" cy="162" r="24" />` },
+                    { id: 'roda2', label: 'Roda Depan Lingkaran', shapeType: 'lingkaran', color: '#FACC15', svgSlot: `<circle cx="212" cy="162" r="24" />` }
+                ],
+                viewBox: '0 0 290 210'
+            }
+        };
+
+        function loadAssemblyBlueprint(bpKey) {
+            playClickSound();
+            currentBlueprintKey = bpKey;
+            assembledSlots = {};
+            const bp = assemblyBlueprints[bpKey];
+
+            document.getElementById('assembly-complete-banner').classList.add('hidden');
+            document.getElementById('assembly-status-text').textContent = `Target: ${bp.title} — Klik komponen di rak kanan untuk merakit!`;
+
+            const btnRumah = document.getElementById('btn-bp-rumah');
+            const btnTruk = document.getElementById('btn-bp-truk');
+            if (bpKey === 'rumah') {
+                btnRumah.className = 'btn-canva bg-[#2563EB] text-white font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+                btnTruk.className = 'btn-canva bg-slate-200 text-[#0F172A] font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+            } else {
+                btnTruk.className = 'btn-canva bg-[#2563EB] text-white font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+                btnRumah.className = 'btn-canva bg-slate-200 text-[#0F172A] font-bold px-3.5 py-2 rounded-xl text-sm border-2 border-[#0F172A]';
+            }
+
+            renderAssemblyStage();
+            renderAssemblyRack();
+        }
+
+        function renderAssemblyStage() {
+            const bp = assemblyBlueprints[currentBlueprintKey];
+            const svgInner = bp.slots.map(slot => {
+                const isFilled = !!assembledSlots[slot.id];
+                if (isFilled) {
+                    return `<g class="blueprint-slot filled" fill="${slot.color}" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">${slot.svgSlot}</g>`;
+                } else {
+                    return `<g class="blueprint-slot" fill="rgba(56, 189, 248, 0.14)" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round">${slot.svgSlot}</g>`;
+                }
+            }).join('');
+
+            document.getElementById('assembly-stage').innerHTML = `
+                <svg class="w-full h-auto max-h-60" viewBox="${bp.viewBox}">
+                    ${svgInner}
+                </svg>
+            `;
+        }
+
+        function renderAssemblyRack() {
+            const bp = assemblyBlueprints[currentBlueprintKey];
+            const rack = document.getElementById('assembly-parts-rack');
+            rack.innerHTML = bp.slots.map(slot => {
+                const isFilled = !!assembledSlots[slot.id];
+                let iconSvg = '';
+                if (slot.shapeType === 'segitiga') {
+                    iconSvg = `<svg class="w-8 h-8" viewBox="0 0 40 40"><polygon points="20,4 36,34 4,34" fill="${slot.color}" stroke="#0F172A" stroke-width="2.5"/></svg>`;
+                } else if (slot.shapeType === 'segiempat') {
+                    iconSvg = `<svg class="w-8 h-8" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" fill="${slot.color}" stroke="#0F172A" stroke-width="2.5"/></svg>`;
+                } else {
+                    iconSvg = `<svg class="w-8 h-8" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="${slot.color}" stroke="#0F172A" stroke-width="2.5"/></svg>`;
+                }
+
+                return `
+                    <button onclick="installBlueprintPart('${slot.id}')" ${isFilled ? 'disabled' : ''}
+                            class="btn-canva ${isFilled ? 'bg-emerald-100 opacity-60 cursor-default' : 'bg-white hover:bg-[#FEFCE8]'} border-2 border-[#0F172A] rounded-xl p-2.5 flex flex-col items-center text-center gap-1">
+                        ${iconSvg}
+                        <span class="text-xs font-extrabold text-[#0F172A]">${isFilled ? '✅ Terpasang' : slot.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function installBlueprintPart(slotId) {
+            if (assembledSlots[slotId]) return;
+            assembledSlots[slotId] = true;
+            playSuccessSound();
+
+            const bp = assemblyBlueprints[currentBlueprintKey];
+            const slotObj = bp.slots.find(s => s.id === slotId);
+            speakText(`${slotObj.label} terpasang!`);
+
+            renderAssemblyStage();
+            renderAssemblyRack();
+
+            const totalInstalled = Object.keys(assembledSlots).length;
+            if (totalInstalled === bp.slots.length) {
+                triggerConfetti();
+                document.getElementById('assembly-complete-banner').classList.remove('hidden');
+                document.getElementById('assembly-status-text').textContent = `🎉 Selesai! ${bp.title} berhasil dirakit!`;
+                speakText(`Hebat sekali! ${bp.title} berhasil kamu rakit sempurna!`);
+            }
+        }
+
+        /* =========================================================================
+           6. TAB 4: KUIS TANDING DUA JUARA (2 PEMAIN SPLIT-SCREEN)
+           ========================================================================= */
+        const duelQuestions = [
+            {
+                q: 'Berapa jumlah sudut pada bangun Segitiga?',
+                svg: `<svg class="w-20 h-20" viewBox="0 0 100 100"><polygon points="50,14 88,82 12,82" fill="#EF4444" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/></svg>`,
+                options: ['3 Sudut', '4 Sudut', '2 Sudut'],
+                correct: 0
+            },
+            {
+                q: 'Bangun datar yang memiliki 1 sisi lengkung dan 0 sudut adalah...',
+                svg: `<svg class="w-20 h-20" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#FACC15" stroke="#0F172A" stroke-width="5"/></svg>`,
+                options: ['Segi Empat', 'Lingkaran', 'Segitiga'],
+                correct: 1
+            },
+            {
+                q: 'Pintu kelas dan layar buku tulis berbentuk...',
+                svg: `<svg class="w-20 h-20" viewBox="0 0 100 100"><rect x="24" y="12" width="52" height="76" fill="#2563EB" stroke="#0F172A" stroke-width="5"/></svg>`,
+                options: ['Segitiga', 'Lingkaran', 'Segi Empat'],
+                correct: 2
+            },
+            {
+                q: 'Mengapa roda truk berbentuk lingkaran?',
+                svg: `<svg class="w-20 h-20" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#334155" stroke="#0F172A" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="#FACC15"/></svg>`,
+                options: ['Agar mudah menggelinding', 'Karena punya 4 sudut', 'Supaya tidak berputar'],
+                correct: 0
+            },
+            {
+                q: 'Rambu lalu lintas tanda peringatan ini berbentuk...',
+                svg: `<svg class="w-20 h-20" viewBox="0 0 100 100"><polygon points="50,12 90,84 10,84" fill="#FACC15" stroke="#EF4444" stroke-width="7" stroke-linejoin="round"/><text x="50" y="72" text-anchor="middle" font-weight="bold" font-size="28" fill="#0F172A">!</text></svg>`,
+                options: ['Lingkaran', 'Segitiga', 'Segi Empat'],
+                correct: 1
+            },
+            {
+                q: 'Berapa jumlah sisi yang dimiliki oleh Segi Empat?',
+                svg: `<svg class="w-20 h-20" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="#38BDF8" stroke="#0F172A" stroke-width="5"/></svg>`,
+                options: ['3 Sisi', '5 Sisi', '4 Sisi'],
+                correct: 2
+            }
+        ];
+
+        let p1Name = 'Pemain 1';
+        let p2Name = 'Pemain 2';
+        let p1Score = 0;
+        let p2Score = 0;
+        let duelRoundIdx = 0;
+        let duelRoundLocked = false;
+        let p1WrongThisRound = false;
+        let p2WrongThisRound = false;
+
+        function startDuelGame() {
+            playClickSound();
+            p1Name = document.getElementById('p1-name-input').value.trim() || 'Pemain 1';
+            p2Name = document.getElementById('p2-name-input').value.trim() || 'Pemain 2';
+            p1Score = 0;
+            p2Score = 0;
+            duelRoundIdx = 0;
+
+            document.getElementById('p1-display-name').textContent = p1Name;
+            document.getElementById('p2-display-name').textContent = p2Name;
+            document.getElementById('p1-panel-label').textContent = p1Name;
+            document.getElementById('p2-panel-label').textContent = p2Name;
+            document.getElementById('p1-score-val').textContent = '0';
+            document.getElementById('p2-score-val').textContent = '0';
+
+            document.getElementById('duel-setup-screen').classList.add('hidden');
+            document.getElementById('duel-result-screen').classList.add('hidden');
+            document.getElementById('duel-arena-screen').classList.remove('hidden');
+
+            renderDuelRound();
+        }
+
+        function renderDuelRound() {
+            duelRoundLocked = false;
+            p1WrongThisRound = false;
+            p2WrongThisRound = false;
+
+            const qData = duelQuestions[duelRoundIdx];
+            document.getElementById('duel-round-num').textContent = duelRoundIdx + 1;
+            document.getElementById('duel-illustration').innerHTML = qData.svg;
+            document.getElementById('duel-question-text').textContent = qData.q;
+            document.getElementById('duel-round-banner').classList.add('hidden');
+
+            document.getElementById('p1-status-badge').textContent = 'Siap Menjawab!';
+            document.getElementById('p2-status-badge').textContent = 'Siap Menjawab!';
+
+            const p1Grid = document.getElementById('p1-options-grid');
+            const p2Grid = document.getElementById('p2-options-grid');
+
+            p1Grid.innerHTML = qData.options.map((opt, idx) => `
+                <button onclick="submitDuelAnswer(1, ${idx})" id="p1-opt-${idx}"
+                        class="btn-canva bg-white hover:bg-[#DBEAFE] border-2 border-[#0F172A] rounded-xl py-3 px-4 font-fredoka font-bold text-base md:text-lg text-[#0F172A]">
+                    ${opt}
+                </button>
+            `).join('');
+
+            p2Grid.innerHTML = qData.options.map((opt, idx) => `
+                <button onclick="submitDuelAnswer(2, ${idx})" id="p2-opt-${idx}"
+                        class="btn-canva bg-white hover:bg-[#FFEDD5] border-2 border-[#0F172A] rounded-xl py-3 px-4 font-fredoka font-bold text-base md:text-lg text-[#0F172A]">
+                    ${opt}
+                </button>
+            `).join('');
+
+            speakText(`Ronde ${duelRoundIdx + 1}. ${qData.q}`);
+        }
+
+        function speakCurrentDuelQuestion() {
+            speakText(duelQuestions[duelRoundIdx].q);
+        }
+
+        function submitDuelAnswer(playerNum, optIdx) {
+            if (duelRoundLocked) return;
+            if (playerNum === 1 && p1WrongThisRound) return;
+            if (playerNum === 2 && p2WrongThisRound) return;
+
+            const qData = duelQuestions[duelRoundIdx];
+            const banner = document.getElementById('duel-round-banner');
+            const btn = document.getElementById(`p${playerNum}-opt-${optIdx}`);
+
+            if (optIdx === qData.correct) {
+                duelRoundLocked = true;
+                playSuccessSound();
+                btn.classList.remove('bg-white');
+                btn.classList.add('bg-[#10B981]', 'text-white');
+
+                const winnerName = playerNum === 1 ? p1Name : p2Name;
+                if (playerNum === 1) {
+                    p1Score += 10;
+                    document.getElementById('p1-score-val').textContent = p1Score;
+                    document.getElementById('p1-status-badge').textContent = '🎉 +10 Poin!';
+                } else {
+                    p2Score += 10;
+                    document.getElementById('p2-score-val').textContent = p2Score;
+                    document.getElementById('p2-status-badge').textContent = '🎉 +10 Poin!';
+                }
+
+                banner.className = 'p-2.5 rounded-xl font-extrabold text-sm md:text-base border-2 border-[#0F172A] bg-[#10B981] text-white';
+                banner.textContent = `⚡ ${winnerName} lebih cepat dan benar! (+10 Poin)`;
+                banner.classList.remove('hidden');
+                speakText(`Hebat! ${winnerName} benar!`);
+
+                setTimeout(() => {
+                    if (duelRoundIdx < duelQuestions.length - 1) {
+                        duelRoundIdx++;
+                        renderDuelRound();
+                    } else {
+                        finishDuelGame();
+                    }
+                }, 1800);
+            } else {
+                playErrorSound();
+                btn.classList.remove('bg-white');
+                btn.classList.add('bg-[#EF4444]', 'text-white', 'animate-shake');
+                if (playerNum === 1) {
+                    p1WrongThisRound = true;
+                    document.getElementById('p1-status-badge').textContent = '❌ Salah! Giliran lawan';
+                } else {
+                    p2WrongThisRound = true;
+                    document.getElementById('p2-status-badge').textContent = '❌ Salah! Giliran lawan';
+                }
+
+                // Jika kedua pemain sama-sama salah, lanjut ronde berikutnya
+                if (p1WrongThisRound && p2WrongThisRound) {
+                    duelRoundLocked = true;
+                    banner.className = 'p-2.5 rounded-xl font-extrabold text-sm md:text-base border-2 border-[#0F172A] bg-[#FACC15] text-[#0F172A]';
+                    banner.textContent = `Jawaban yang tepat adalah: ${qData.options[qData.correct]}`;
+                    banner.classList.remove('hidden');
+                    setTimeout(() => {
+                        if (duelRoundIdx < duelQuestions.length - 1) {
+                            duelRoundIdx++;
+                            renderDuelRound();
+                        } else {
+                            finishDuelGame();
+                        }
+                    }, 1800);
+                }
+            }
+        }
+
+        function finishDuelGame() {
+            document.getElementById('duel-arena-screen').classList.add('hidden');
+            document.getElementById('duel-result-screen').classList.remove('hidden');
+
+            document.getElementById('res-p1-name').textContent = p1Name;
+            document.getElementById('res-p1-score').textContent = `${p1Score} Poin`;
+            document.getElementById('res-p2-name').textContent = p2Name;
+            document.getElementById('res-p2-score').textContent = `${p2Score} Poin`;
+
+            const headline = document.getElementById('duel-winner-headline');
+            triggerConfetti();
+
+            if (p1Score > p2Score) {
+                headline.textContent = `🏆 Selamat ${p1Name} Menjadi Juara 1!`;
+                speakText(`Selamat! ${p1Name} menjadi juara pertama!`);
+            } else if (p2Score > p1Score) {
+                headline.textContent = `🏆 Selamat ${p2Name} Menjadi Juara 1!`;
+                speakText(`Selamat! ${p2Name} menjadi juara pertama!`);
+            } else {
+                headline.textContent = `🤝 Pertandingan Seri! Keduanya Juara Hebat!`;
+                speakText('Pertandingan seri! Keduanya adalah juara hebat!');
+            }
+        }
+
+        function resetDuelToSetup() {
+            playClickSound();
+            document.getElementById('duel-result-screen').classList.add('hidden');
+            document.getElementById('duel-setup-screen').classList.remove('hidden');
+        }
+
+        /* --- Refleksi Diri --- */
+        function selectReflection(mood) {
+            playSuccessSound();
+            const resp = document.getElementById('reflection-response');
+            resp.classList.remove('hidden');
+
+            ['mantap', 'lumayan', 'latihan'].forEach(m => {
+                const btn = document.getElementById(`ref-${m}`);
+                if (m === mood) btn.classList.add('ring-4', 'ring-[#F97316]');
+                else btn.classList.remove('ring-4', 'ring-[#F97316]');
+            });
+
+            if (mood === 'mantap') {
+                triggerConfetti();
+                resp.textContent = '😎 Mantap Arsitek Cilik! Kamu sudah menguasai Segitiga, Segi Empat, dan Lingkaran!';
+                speakText('Mantap Arsitek Cilik! Kamu sudah menguasai materi hari ini!');
+            } else if (mood === 'lumayan') {
+                resp.textContent = '🙂 Bagus sekali! Terus amati bentuk-bentuk benda di sekitarmu ya!';
+                speakText('Bagus sekali! Terus amati bentuk-bentuk benda di sekitarmu ya!');
+            } else {
+                resp.textContent = '🤔 Semangat berlatih! Kamu bisa membuka kembali Tab 1 untuk mendengarkan ciri-ciri bentuk.';
+                speakText('Semangat berlatih! Kamu bisa membuka kembali Misi 1 untuk mendengarkan ciri-ciri bentuk.');
+            }
+        }
+
+        /* =========================================================================
+           INISIALISASI AWAL
+           ========================================================================= */
+        window.onload = function () {
+            selectExploreShape('segitiga', false);
+            initSortGame();
+            switchDecomposeModel('kereta');
+            loadAssemblyBlueprint('rumah');
+        };
+    </script>
+</body>
+</html>
